@@ -1,6 +1,6 @@
 {
   "name": "@executor.sh/uniqlo",
-  "description": "Prices and online stock for UNIQLO products in its UK and EU web shops: every colour and size, base and promo prices, and stock status.",
+  "description": "Unofficial: prices and online stock for UNIQLO products, read from its UK and EU web shops.",
   "private": true,
   "type": "module",
   "executor": {

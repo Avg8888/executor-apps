@@ -36,7 +36,7 @@ const clientId = (store: string) => {
 
 const checkStore = (input: string) => {
   const store = input.trim().toLowerCase();
-  if (!(store in STORES)) throw new Error(`Unknown store "${input}". Use one of: ${STORE_IDS.join(", ")}.`);
+  if (!Object.hasOwn(STORES, store)) throw new Error(`Unknown store "${input}". Use one of: ${STORE_IDS.join(", ")}.`);
   return store;
 };
 
@@ -200,7 +200,7 @@ export default defineApp({ user: { accounts: {} }, icons }, async ({ fetch, sign
       },
       {
         title: "UNIQLO",
-        description: "Prices and online stock from UNIQLO's UK and EU web shops.",
+        description: "Unofficial: prices and online stock read from UNIQLO's UK and EU web shops.",
         icons,
         instructions: `Prices and online stock from UNIQLO's web shops in the UK and 26 EU countries, read from the public API the shops use. Product codes look like E465185; they appear in product page URLs.
 
