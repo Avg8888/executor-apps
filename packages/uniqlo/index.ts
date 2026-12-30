@@ -159,7 +159,8 @@ export default defineApp({ user: { accounts: {} }, icons }, async ({ fetch, sign
           },
           async (_ctx, input) => {
             const code = checkCode(input.code);
-            const stores = (input.stores ?? STORE_IDS).map(checkStore);
+            // Each store once, so a repeated ID never adds requests.
+            const stores = [...new Set((input.stores ?? STORE_IDS).map(checkStore))];
             const jobs = stores.flatMap((store) => GROUPS.map((group) => ({ store, group })));
             const rows: any[] = [];
             const noGroup: string[] = [];
