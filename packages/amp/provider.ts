@@ -22,7 +22,9 @@ export const amp = defineProvider({
       guide: `
         A personal access token acts as you: threads it starts run in your orbs, with your access and
         Amp credits. To start and read threads, select **Write Threads** and **Read Threads**
-        (amp.api:threads:write, amp.api:threads.meta:read and amp.api:threads.contents:read). Amp shows
+        (amp.api:threads:write, amp.api:threads.meta:read and amp.api:threads.contents:read). Some tools
+        need more: amp.api:projects:read to list projects, amp.api:projects:write to create one, and
+        amp.api:threads.meta:write to change a thread's details. Leave out what you don't need. Amp shows
         a new token once, so copy it before you close the dialog.
       `,
       fields: object({

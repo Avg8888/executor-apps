@@ -60,8 +60,7 @@ export function declareErrors(document: Json): JsonObject {
 // Keeps Amp's other headers, such as Retry-After, without those that describe the old body.
 const withJson = (body: unknown, response: Response) => {
   const headers = new Headers(response.headers);
-  headers.delete("content-length");
-  headers.delete("content-encoding");
+  for (const name of ["content-length", "content-encoding", "content-range", "etag", "digest", "content-md5"]) headers.delete(name);
   headers.set("content-type", "application/json");
   return new Response(JSON.stringify(body), { status: response.status, statusText: response.statusText, headers });
 };
