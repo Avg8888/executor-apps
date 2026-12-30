@@ -16,6 +16,20 @@ test("an Amp error body gains the declared tag and keeps its reason", async () =
   });
 });
 
+test("a rewritten error keeps Amp's headers and other fields, but not the old body's length", async () => {
+  const response = await ampFetch(async () =>
+    new Response('{"error":"Rate limit exceeded","code":"rate_limited"}', {
+      status: 429,
+      headers: { "content-type": "application/json", "retry-after": "12", "x-ratelimit-remaining": "0", "content-length": "53", "content-encoding": "gzip" },
+    }),
+  )(API_URL);
+  assert.equal(response.headers.get("retry-after"), "12");
+  assert.equal(response.headers.get("x-ratelimit-remaining"), "0");
+  assert.equal(response.headers.get("content-length"), null);
+  assert.equal(response.headers.get("content-encoding"), null);
+  assert.deepEqual(await response.json(), { error: "Rate limit exceeded", code: "rate_limited", _tag: "AmpError", message: "Rate limit exceeded" });
+});
+
 test("successes and non-JSON errors pass through unchanged", async () => {
   assert.equal(await (await answer({ status: 200, body: '{"error":"not an error"}' })(API_URL)).text(), '{"error":"not an error"}');
   assert.equal(await (await answer({ status: 502, body: "<html>Bad gateway</html>", contentType: "text/html" })(API_URL)).text(), "<html>Bad gateway</html>");

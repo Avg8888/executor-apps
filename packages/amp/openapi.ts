@@ -57,12 +57,14 @@ export function declareErrors(document: Json): JsonObject {
   return { ...document, components: { ...components, schemas: { ...schemas, "v2.ErrorResponse": ERROR_SCHEMA } } } as JsonObject;
 }
 
-const withJson = (body: unknown, response: Response) =>
-  new Response(JSON.stringify(body), {
-    status: response.status,
-    statusText: response.statusText,
-    headers: { "content-type": "application/json" },
-  });
+// Keeps Amp's other headers, such as Retry-After, without those that describe the old body.
+const withJson = (body: unknown, response: Response) => {
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  headers.delete("content-encoding");
+  headers.set("content-type", "application/json");
+  return new Response(JSON.stringify(body), { status: response.status, statusText: response.statusText, headers });
+};
 
 // The router downloads a URL source with the host's own fetch, so the app loads the document itself.
 export const loadDocument = (cache: AppCache) =>
@@ -81,6 +83,6 @@ export const ampFetch =
     if (response.ok || !response.headers.get("content-type")?.includes("json")) return response;
     const body: unknown = await response.clone().json().catch(() => undefined);
     return isObject(body) && typeof body.error === "string"
-      ? withJson({ _tag: TAG, message: body.error, error: body.error }, response)
+      ? withJson({ ...body, _tag: TAG, message: body.error }, response)
       : response;
   };

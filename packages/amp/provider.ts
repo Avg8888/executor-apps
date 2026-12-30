@@ -43,7 +43,7 @@ export const amp = defineProvider({
 // administration. Amp grants a token every scope the application was created with, so none are requested.
 export const ampWorkspace = defineProvider({
   name: "Amp workspace application",
-  hosts: ["ampcode.com"],
+  hosts: ["ampcode.com", "auth.ampcode.com"],
   auth: {
     clientCredentials: oauth2({
       grant: "client_credentials",
